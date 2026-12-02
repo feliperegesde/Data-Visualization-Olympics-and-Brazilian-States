@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      A Evolução Olímpica do Brasil - 120 Anos de História, Biometria e Demografia
+    </title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Merriweather:wght@700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+    <!-- D3.js v7 & TopoJSON Client -->
+    <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
+  </head>
+  <body>
+    <div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
+
+    <!-- HERO FULL-VIEWPORT -->
+    <header class="hero" id="topo">
+      <div class="container">
+        <div class="hero-eyebrow">
+          <span>Projeto Final</span>
+          <span class="sep">·</span>
+          <span>Visualização de Dados</span>
+          <span class="sep">·</span>
+          <span>Olympedia (1896–2020) + FMI</span>
+        </div>
+        <h1>A Evolução Olímpica do Brasil</h1>
+        <p class="hero-lead">
+          120 anos de Jogos Olímpicos de Verão cruzados com biometria atlética e
+          indicadores demográficos e econômicos do FMI.
+        </p>
+        <div class="hero-meta">
+          <span><strong>Equipe:</strong> Felipe Reges de Albuquerque &amp; Cauã Nobre Fagundes Moura</span>
+          <span><strong>Base:</strong> 29 edições realizadas · 19 modalidades medalhistas · 158 países FMI</span>
+        </div>
+
+        <div class="kpi-grid" id="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Pódios Oficiais do Brasil</div>
+            <div class="kpi-value">
+              <span class="accent-green" id="kpi-podiums">0</span>
+            </div>
+            <div class="kpi-detail" id="kpi-podiums-detail">Carregando base...</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Virada Pós-1990 (1992–2020)</div>
+            <div class="kpi-value">
+              <span class="accent-gold" id="kpi-modern-share">0%</span>
+            </div>
+            <div class="kpi-detail" id="kpi-modern-detail">Proporção após Barcelona 1992</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Eficiência Demográfica (FMI)</div>
+            <div class="kpi-value">
+              <span class="accent-green" id="kpi-imf-eff">0,00</span>
+            </div>
+            <div class="kpi-detail" id="kpi-imf-detail">Pódios por 10M hab (1992–2020)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Base Integrada Olympedia × FMI</div>
+            <div class="kpi-value">
+              <span class="accent-gold" id="kpi-records">0</span>
+            </div>
+            <div class="kpi-detail" id="kpi-records-detail">Registros olímpicos &amp; países FMI</div>
+          </div>
+        </div>
+
+        <div class="hero-cta-row">
+          <a href="#sec-evolucao" class="hero-cta">Role para começar ↓</a>
+          <a href="#sec-multidimensional" class="hero-cta-secondary">Ir direto ao explorador multidimensional →</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- BARRA STICKY COMPACTA -->
+    <nav class="control-bar" aria-label="Navegação por capítulos e filtros globais">
+      <div class="container control-bar-inner">
+        <div class="nav-pills" id="nav-pills">
+          <a href="#sec-evolucao">I. O Descolamento</a>
+          <a href="#sec-modalidades">II. Protagonismo</a>
+          <a href="#sec-mapa">III. Mapa &amp; FMI</a>
+          <a href="#sec-biometria">IV. Biometria</a>
+          <a href="#sec-multidimensional">V. Explorador Global</a>
+        </div>
+
+        <div class="global-filters">
+          <div class="filter-group">
+            <label for="global-sport">Modalidade:</label>
+            <select id="global-sport" class="ctrl-select">
+              <option value="ALL">Todas (19)</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label for="global-sex">Sexo:</label>
+            <select id="global-sex" class="ctrl-select">
+              <option value="ALL">Todos</option>
+              <option value="Male">Masculino</option>
+              <option value="Female">Feminino</option>
+            </select>
+          </div>
+          <span class="focus-badge" id="global-country-badge">Brasil (BRA)</span>
+          <button type="button" class="btn-reset" id="btn-reset-all" title="Limpar seleções e filtros">
+            Resetar
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <main class="container">
+      <!-- ===============================================================
+           CAPÍTULO I — SCROLLYTELLING: EVOLUÇÃO HISTÓRICA (1896–2020)
+           =============================================================== -->
+      <section class="chapter-section" id="sec-evolucao">
+        <div class="chapter-banner">
+          <div class="chapter-eyebrow">Capítulo 1 · P1 · Trajetória Histórica</div>
+          <h2>Do silêncio até 1920 ao descolamento pós-1992</h2>
+        </div>
+
+        <div class="scrolly-grid">
+          <div class="scrolly-steps" data-scroll-group="line">
+            <article class="step-card is-active" data-scene="line-latam">
+              <div class="step-num">Cena 01 · América Latina</div>
+              <h3>O descolamento pós-Barcelona 1992</h3>
+              <p>O Brasil estreia em Antuérpia 1920 e rompe a curva linear de Argentina e México após 1992.</p>
+              <span class="step-stat">114 pódios (1992–2020) · 3,5× Argentina</span>
+            </article>
+
+            <article class="step-card" data-scene="line-world">
+              <div class="step-num">Cena 02 · Força Coletiva</div>
+              <h3>Ultrapassando a média mundial</h3>
+              <p>Somando cada atleta premiado em quadra e campo, o Brasil dispara acima da média global.</p>
+              <span class="step-stat">Pico: 85 atletas-medalha (2008) · 55 em 2020</span>
+            </article>
+
+            <article class="step-card" data-scene="line-rank">
+              <div class="step-num">Cena 03 · Ranking Global</div>
+              <h3>Entrada no Top 15 olímpico</h3>
+              <p>De fora do Top 25 até os anos 1980 para #12 no quadro de ouros em Tóquio 2020.</p>
+              <span class="step-stat">Recorde histórico: 21 pódios (7 ouros)</span>
+            </article>
+
+            <article class="step-card" data-scene="line-imf">
+              <div class="step-num">Cena 04 · Régua do FMI</div>
+              <h3>Eficiência por 10M de habitantes</h3>
+              <p>Normalizando pela população do FMI (1980–2020), o Brasil supera México, Índia e China em 2020.</p>
+              <span class="step-stat">1,00 pódio/10M hab vs China 0,62</span>
+            </article>
+          </div>
+
+          <div class="scrolly-stage">
+            <div class="stage-surface">
+              <div class="toolbar" style="justify-content: space-between">
+                <div class="btn-group" id="line-metric-group">
+                  <button type="button" class="btn-seg active" data-metric="total">Pódios</button>
+                  <button type="button" class="btn-seg" data-metric="athlete_medals">Atletas-Medalha</button>
+                  <button type="button" class="btn-seg" data-metric="cum_total">Acumulado</button>
+                  <button type="button" class="btn-seg" data-metric="rank_total">Ranking</button>
+                  <button type="button" class="btn-seg" data-metric="medals_per_10m_pop">Pódios/10M (FMI)</button>
+                  <button type="button" class="btn-seg" data-metric="medals_per_100b_gdp">Pódios/PIB (FMI)</button>
+                </div>
+                <div class="btn-group" id="line-preset-group">
+                  <button type="button" class="btn-seg active" data-preset="latam">Am. Latina</button>
+                  <button type="button" class="btn-seg" data-preset="world_avg">vs Média Mundial</button>
+                  <button type="button" class="btn-seg" data-preset="emerging">BRICS</button>
+                  <button type="button" class="btn-seg" data-preset="powers">Potências</button>
+                </div>
+              </div>
+
+              <div class="chip-list" id="line-country-chips"></div>
+              <div class="chart-box" id="chart-line"></div>
+              <div class="insight-strip" id="insight-line"></div>
+              <div class="interaction-hint">Role os passos à esquerda ou clique nas linhas e chips para focar qualquer país em todo o site.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           CAPÍTULO II — SCROLLYTELLING: PROTAGONISMO POR MODALIDADE
+           =============================================================== -->
+      <section class="chapter-section" id="sec-modalidades">
+        <div class="chapter-banner">
+          <div class="chapter-eyebrow">Capítulo 2 · P2 · Matriz Competitiva</div>
+          <h2>Das conquistas isoladas à hegemonia nas quadras, areias e tatames</h2>
+        </div>
+
+        <div class="scrolly-grid">
+          <div class="scrolly-steps" data-scroll-group="sport">
+            <article class="step-card is-active" data-scene="sport-all">
+              <div class="step-num">Cena 01 · Panorama Geral</div>
+              <h3>19 modalidades medalhistas</h3>
+              <p>O salto pós-1990 combina expansão dos esportes coletivos com consistência individual.</p>
+              <span class="step-stat">150 pódios distribuídos em 19 esportes</span>
+            </article>
+
+            <article class="step-card" data-scene="sport-volley">
+              <div class="step-num">Cena 02 · Hegemonia Mundial</div>
+              <h3>Vôlei &amp; Vôlei de Praia (#1)</h3>
+              <p>Desde 1992, o Brasil lidera o mundo em Vôlei de Praia (31%) e Vôlei de quadra (21%).</p>
+              <span class="step-stat">132 atletas-medalha no Vôlei de quadra</span>
+            </article>
+
+            <article class="step-card" data-scene="sport-judo">
+              <div class="step-num">Cena 03 · Constância Individual</div>
+              <h3>Judô: a máquina regular de pódios</h3>
+              <p>Maior modalidade em pódios oficiais do Brasil, presente no pódio em toda edição desde 1984.</p>
+              <span class="step-stat">24 pódios históricos · #7 no mundo</span>
+            </article>
+
+            <article class="step-card" data-scene="sport-sailing">
+              <div class="step-num">Cena 04 · Eficiência em Ouros</div>
+              <h3>Vela: recordista brasileira de ouros</h3>
+              <p>Entre todas as 19 modalidades, a Vela concentra o maior número de medalhas douradas.</p>
+              <span class="step-stat">8 ouros em 19 pódios · #9 no mundo</span>
+            </article>
+          </div>
+
+          <div class="scrolly-stage">
+            <div class="grid-2" style="grid-template-columns: 1.15fr 1fr; gap: 1.25rem;">
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <h3 class="card-title">19 Modalidades Medalhistas</h3>
+                    <p class="card-subtitle">Clique em uma barra para filtrar toda a biometria</p>
+                  </div>
+                  <div class="btn-group" id="sports-metric-group">
+                    <button type="button" class="btn-seg active" data-smetric="podiums">Pódios</button>
+                    <button type="button" class="btn-seg" data-smetric="athletes">Atletas</button>
+                    <button type="button" class="btn-seg" data-smetric="share">% Mundial</button>
+                  </div>
+                </div>
+                <div class="chart-box" id="chart-sports"></div>
+              </div>
+
+              <div class="card" style="display:flex;flex-direction:column;">
+                <div class="card-header">
+                  <div>
+                    <h3 class="card-title" id="sport-detail-title">Coletivos vs Individuais</h3>
+                    <p class="card-subtitle" id="sport-detail-subtitle">Pódios por década ou rivais na modalidade</p>
+                  </div>
+                  <div class="btn-group" id="sport-detail-mode-group" style="display: none">
+                    <button type="button" class="btn-seg active" data-sdview="rivals">Rivais</button>
+                    <button type="button" class="btn-seg" data-sdview="timeline">Edições</button>
+                  </div>
+                </div>
+                <div class="chart-box" id="chart-sport-detail"></div>
+                <div class="insight-strip" id="insight-sport" style="margin-top:auto;"></div>
+              </div>
+            </div>
+            <div class="interaction-hint">Clique em qualquer modalidade ou barra rival para atualizar o restante da página.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           CAPÍTULO III — SCROLLYTELLING: MAPA COROPLÉTICO + FMI
+           =============================================================== -->
+      <section class="chapter-section" id="sec-mapa">
+        <div class="chapter-banner">
+          <div class="chapter-eyebrow">Capítulo 3 · Especial #1 · Geografia &amp; FMI</div>
+          <h2>Quando população e PIB do FMI redesenham o mapa olímpico</h2>
+        </div>
+
+        <div class="scrolly-grid">
+          <div class="scrolly-steps" data-scroll-group="map">
+            <article class="step-card is-active" data-scene="map-total">
+              <div class="step-num">Lente 01 · Volume Absoluto</div>
+              <h3>O mapa tradicional (1896–2020)</h3>
+              <p>No acumulado histórico, EUA e potências europeias dominam a escala cromática.</p>
+              <span class="step-stat">158 países integrados Olympedia × FMI</span>
+            </article>
+
+            <article class="step-card" data-scene="map-pop">
+              <div class="step-num">Lente 02 · Demografia FMI</div>
+              <h3>Pódios por 10M de habitantes</h3>
+              <p>Normalizando pela população (FMI LP), a eficiência relativa muda completamente o mapa.</p>
+              <span class="step-stat">Brasil: 5,45 pódios/10M hab (1992–2020)</span>
+            </article>
+
+            <article class="step-card" data-scene="map-chn">
+              <div class="step-num">Lente 03 · Brasil vs China</div>
+              <h3>Mais eficiência que o gigante asiático</h3>
+              <p>Na era moderna, o Brasil supera a China tanto per capita quanto por US$ 100B de PIB.</p>
+              <span class="step-stat">5,45 vs 4,06 /10M · 7,72 vs 3,83 /PIB</span>
+            </article>
+
+            <article class="step-card" data-scene="map-jam">
+              <div class="step-num">Lente 04 · Outlier Demográfico</div>
+              <h3>O fenômeno Jamaica</h3>
+              <p>Com apenas 2,7 milhões de habitantes, a Jamaica lidera em pódios per capita no planeta.</p>
+              <span class="step-stat">244,79 pódios / 10M hab</span>
+            </article>
+          </div>
+
+          <div class="scrolly-stage">
+            <div class="grid-map">
+              <div class="stage-surface">
+                <div class="toolbar" style="justify-content: space-between;">
+                  <div class="btn-group" id="map-metric-group">
+                    <button type="button" class="btn-seg active" data-mmetric="total">Histórico</button>
+                    <button type="button" class="btn-seg" data-mmetric="total_modern">92–20</button>
+                    <button type="button" class="btn-seg" data-mmetric="medals_per_10m_pop">Pódios/10M</button>
+                    <button type="button" class="btn-seg" data-mmetric="medals_per_100b_gdp">Pódios/PIB</button>
+                    <button type="button" class="btn-seg" data-mmetric="imf_gdp_pc">PIB/hab</button>
+                  </div>
+                  <button type="button" class="btn-reset" id="btn-reset-map-zoom">Resetar Zoom</button>
+                </div>
+                <div class="chart-box" id="chart-map"></div>
+                <div class="interaction-hint">Role o scroll do mouse sobre o mapa para zoom; clique em qualquer país para compará-lo em todos os gráficos.</div>
+              </div>
+
+              <div class="card compare-panel">
+                <div class="compare-header-box">
+                  <div class="compare-country-name">
+                    <span id="cmp-name">Brasil</span>
+                    <span class="compare-tag" id="cmp-group">Brasil</span>
+                  </div>
+                  <div style="font-size: 0.74rem; color: var(--muted); margin-top: 0.2rem" id="cmp-iso">
+                    Código COI: BRA - ISO-3 FMI: BRA
+                  </div>
+                </div>
+                <div class="metric-compare-list" id="cmp-metrics"></div>
+                <div class="insight-strip" id="cmp-insight" style="margin-top: auto"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           CAPÍTULO IV — SCROLLYTELLING: BIOMETRIA & TENDÊNCIA SECULAR
+           =============================================================== -->
+      <section class="chapter-section" id="sec-biometria">
+        <div class="chapter-banner">
+          <div class="chapter-eyebrow">Capítulo 4 · P3 e P4 · Biometria Atlética</div>
+          <h2>O corpo de um campeão: especialização e 100 anos de evolução</h2>
+        </div>
+
+        <div class="scrolly-grid">
+          <div class="scrolly-steps" data-scroll-group="bio">
+            <article class="step-card is-active" data-scene="bio-all">
+              <div class="step-num">Estudo 01 · Panorama</div>
+              <h3>3.991 atletas em 19 modalidades</h3>
+              <p>Cada esporte cria um nicho corporal próprio sobre as curvas de IMC 20 e IMC 25.</p>
+              <span class="step-stat">100% dos medalhistas brasileiros preservados</span>
+            </article>
+
+            <article class="step-card" data-scene="bio-volley">
+              <div class="step-num">Estudo 02 · Gigantes da Rede</div>
+              <h3>Vôlei: convergência no topo</h3>
+              <p>Medalhistas brasileiros atingem ~190 cm e acompanham o salto secular global (+5 cm desde 1960).</p>
+              <span class="step-stat">BRA 189,9 cm vs Mundo 186,8 cm</span>
+            </article>
+
+            <article class="step-card" data-scene="bio-judo">
+              <div class="step-num">Estudo 03 · Categorias de Peso</div>
+              <h3>Judô: potência espalhada no IMC</h3>
+              <p>A divisão por categorias cria uma diagonal ampla de peso × altura alinhada à elite global.</p>
+              <span class="step-stat">24 medalhistas olímpicos brasileiros</span>
+            </article>
+
+            <article class="step-card" data-scene="bio-gym">
+              <div class="step-num">Estudo 04 · Precisão Compacta</div>
+              <h3>Ginástica Artística: centro de gravidade</h3>
+              <p>O extremo oposto do Vôlei: corpos compactos concentrados na faixa de ~160 cm.</p>
+              <span class="step-stat">BRA 160,4 cm vs Mundo 161,6 cm</span>
+            </article>
+          </div>
+
+          <div class="scrolly-stage">
+            <div class="grid-2-equal">
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <h3 class="card-title">Altura (cm) × Peso (kg)</h3>
+                    <p class="card-subtitle" id="scatter-subtitle">Arraste um retângulo (2D Brush) para filtrar Tendência e Radar</p>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:0.4rem;">
+                    <div class="btn-group" id="scatter-mode-group">
+                      <button type="button" class="btn-seg active" data-scmode="medalists">Medalhistas</button>
+                      <button type="button" class="btn-seg" data-scmode="all">Todos</button>
+                    </div>
+                    <button type="button" class="btn-reset" id="btn-clear-scatter-brush" style="display:none">Limpar</button>
+                  </div>
+                </div>
+                <div class="chart-box" id="chart-scatter"></div>
+                <div class="brush-summary" id="scatter-brush-info"></div>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <h3 class="card-title">Evolução por Década (1920–2020)</h3>
+                    <p class="card-subtitle" id="trend-subtitle">Brasil vs Resto do Mundo</p>
+                  </div>
+                  <div class="btn-group" id="trend-metric-group">
+                    <button type="button" class="btn-seg active" data-tmetric="avg_height">Altura</button>
+                    <button type="button" class="btn-seg" data-tmetric="avg_weight">Peso</button>
+                    <button type="button" class="btn-seg" data-tmetric="avg_bmi">IMC</button>
+                  </div>
+                </div>
+                <div class="chart-box" id="chart-bio-trend"></div>
+                <div class="insight-strip" id="insight-bio" style="margin-top:0.6rem;"></div>
+              </div>
+            </div>
+            <div class="interaction-hint">Arraste no Scatterplot para sobrepor o subgrupo em dourado tanto na Tendência quanto no Radar abaixo.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           CAPÍTULO V — EXPLORADOR MULTIDIMENSIONAL (PARALELAS + RADAR + TABELA)
+           =============================================================== -->
+      <section class="chapter-section" id="sec-multidimensional">
+        <div class="chapter-banner">
+          <div class="chapter-eyebrow">Capítulo 5 · Especiais #2 e #3 · Explorador Multidimensional</div>
+          <h2>História, FMI e biometria em uma única leitura coordenada</h2>
+        </div>
+
+        <div class="grid-2" style="grid-template-columns: 1.55fr 1fr">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Coordenadas Paralelas: Top 20 Países + FMI (1992–2020)</h3>
+                <p class="card-subtitle">Arraste verticalmente nos 7 eixos para filtrar o Mapa e as Linhas</p>
+              </div>
+              <button type="button" class="btn-reset" id="btn-clear-pc-brush">Limpar Escovas</button>
+            </div>
+            <div class="chart-box" id="chart-parallel"></div>
+            <div class="brush-summary" id="pc-summary"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Radar Biométrico: Brasil vs Mundo</h3>
+                <p class="card-subtitle" id="radar-subtitle">Assinatura física normalizada por modalidade</p>
+              </div>
+            </div>
+            <div class="chart-box" id="chart-radar"></div>
+            <div class="insight-strip" id="insight-radar" style="margin-top:0.5rem;"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- DOCK FLUTUANTE INFERIOR DE FILTROS COORDENADOS ATIVOS -->
+    <div class="floating-filter-dock" id="floating-filter-dock" role="status" aria-live="polite"></div>
+
+    <footer>
+      <div class="container" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;">
+        <div>
+          <strong style="color:#ffffff;">A Evolução Olímpica do Brasil</strong> - Projeto Final de Visualização de Dados (UFC)<br />
+          Autores: Felipe Reges de Albuquerque e Cauã Nobre Fagundes Moura
+        </div>
+        <div>
+          Fontes:
+          <a href="https://www.kaggle.com/datasets/josephcheng123456/olympic-historical-dataset-from-olympediaorg" target="_blank" rel="noopener">Olympedia.org</a>
+          ·
+          <a href="https://www.imf.org/external/datamapper/api/v1/" target="_blank" rel="noopener">FMI DataMapper API (WEO)</a>
+          ·
+          <a href="https://d3js.org" target="_blank" rel="noopener">D3.js v7</a>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>
